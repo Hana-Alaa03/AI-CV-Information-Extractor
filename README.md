@@ -152,6 +152,4 @@ The API expects a PDF upload under the `file` form field and an `Authorization: 
 ### Resume Upload
 
 ![CV Information Extractor resume upload screen](assets/screenshots/app-upload-screen.png)
-<<<<<<< HEAD
 
-=======
