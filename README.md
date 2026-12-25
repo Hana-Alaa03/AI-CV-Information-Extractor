@@ -10,6 +10,7 @@ The Streamlit interface is in this repository. The accompanying notebook demonst
 
 - Upload PDF resumes through a Streamlit interface.
 - Extract a candidate's name, email, education, skills, and work experience.
+- Use LangChain's `StructuredOutputParser` to parse model responses against a predefined JSON structure.
 - Display the extracted details in organized sections.
 - Download the results as a JSON file.
 - Keep API credentials in environment variables rather than application code.
@@ -27,9 +28,25 @@ The Streamlit interface is in this repository. The accompanying notebook demonst
 
 - FastAPI and Uvicorn
 - pyngrok for a public tunnel
-- Mistral-Nemo-Instruct-2407 with Transformers, LangChain, and PyPDF
+- Mistral-Nemo-Instruct-2407 with Transformers
+- LangChain `PromptTemplate` and `StructuredOutputParser`
+- `PyPDFLoader` for PDF text extraction
 
 The frontend dependencies are listed in [`requirements.txt`](requirements.txt). The API and model dependencies are installed separately in the notebook environment.
+
+## Structured Output Parsing
+
+The extraction pipeline uses LangChain's `ResponseSchema` to define the expected CV information fields and `StructuredOutputParser` to generate formatting instructions and parse the model's response.
+
+Predefined response schemas specify the required fields:
+
+- Full name
+- Email
+- Education
+- Skills
+- Work experience
+
+The parser's format instructions are included in the extraction prompt to guide the model toward the expected output structure. After generation, the parser converts the response into structured data that the API returns as JSON.
 
 ## System Architecture
 
@@ -37,19 +54,28 @@ The frontend dependencies are listed in [`requirements.txt`](requirements.txt). 
 User
   |
   v
-Streamlit app (app.py)
-  |  PDF upload + Bearer API key
+Streamlit Frontend
+  |  PDF upload + API key
   v
-FastAPI endpoint (/extract-cv)
-  |  PDF text extraction and model inference
+FastAPI Endpoint (/extract-cv)
   v
-Structured JSON response
+PDF Text Extraction (PyPDFLoader)
+  v
+PromptTemplate + Format Instructions
+  v
+Mistral Nemo Model
+  v
+LangChain StructuredOutputParser
+  v
+Structured JSON Response
   |
   v
-Streamlit results view and JSON download
+Streamlit Results + JSON Download
 ```
 
 The notebook provides an example of running the FastAPI service alongside the model and making it reachable through ngrok. The Streamlit app calls the configured API URL; it does not run the model locally.
+
+> **Note:** The backend currently runs in a Kaggle notebook and is exposed through an ngrok tunnel. The notebook session and tunnel must remain active while using the application.
 
 ## Project Structure
 
@@ -126,4 +152,6 @@ The API expects a PDF upload under the `file` form field and an `Authorization: 
 ### Resume Upload
 
 ![CV Information Extractor resume upload screen](assets/screenshots/app-upload-screen.png)
+<<<<<<< HEAD
 
+=======
