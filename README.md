@@ -127,9 +127,3 @@ The API expects a PDF upload under the `file` form field and an `Authorization: 
 
 ![CV Information Extractor resume upload screen](assets/screenshots/app-upload-screen.png)
 
-## Future Improvements
-
-- Add automated tests for extraction and API response validation.
-- Improve handling of incomplete or malformed CV data.
-- Deploy the backend using a stable API endpoint.
-- Support additional resume formats.
